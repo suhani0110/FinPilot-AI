@@ -1,5 +1,7 @@
 import { FiStar } from 'react-icons/fi';
 
+import { formatInrCurrency } from '../../utils/formatInrCurrency';
+
 const testimonials = [
   {
     name: 'Sarah Johnson',
@@ -13,7 +15,7 @@ const testimonials = [
     profession: 'Software Engineer',
     initials: 'RS',
     review:
-      'The AI insights helped me save more than ₹10,000 in just three months.',
+      `The AI insights helped me save more than ${formatInrCurrency(10000)} in just three months.`,
   },
   {
     name: 'Emily Brown',
@@ -29,10 +31,10 @@ function Testimonials() {
     <section id="testimonials" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-4xl">
             What Our Users Say
           </h2>
-          <p className="mt-4 text-lg text-slate-600">
+          <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
             Thousands of users trust FinPilot AI to manage their finances.
           </p>
         </div>
@@ -41,15 +43,15 @@ function Testimonials() {
           {testimonials.map((testimonial) => (
             <div
               key={testimonial.name}
-              className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900 dark:shadow-slate-950/30"
             >
               <div className="flex items-center gap-4">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-lg font-semibold text-white">
                   {testimonial.initials}
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900">{testimonial.name}</h3>
-                  <p className="text-sm text-slate-500">{testimonial.profession}</p>
+                  <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{testimonial.name}</h3>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{testimonial.profession}</p>
                 </div>
               </div>
 
@@ -59,7 +61,7 @@ function Testimonials() {
                 ))}
               </div>
 
-              <p className="mt-4 text-sm leading-7 text-slate-600">“{testimonial.review}”</p>
+              <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">“{testimonial.review}”</p>
             </div>
           ))}
         </div>
